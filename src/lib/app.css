@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+    /* Define font variables matching design system */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Playfair Display', serif;
+    --font-poppins: 'Poppins', sans-serif;
+
+    /* Theme Variables - Light (Default) */
+    --bg-main: #fbf8f0;
+    --bg-card: #ffffff;
+    --text-main: #1b1b1b;
+    --text-muted: #64748b;
+    --border-main: rgba(0, 0, 0, 0.05);
+}
+
+.dark {
+    /* Theme Variables - Dark */
+    --bg-main: #fbf8f0; /* overridden */
+    --bg-card: #ffffff; /* overridden */
+    --text-main: #1b1b1b; /* overridden */
+    --text-muted: #94a3b8;
+    --border-main: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    @apply antialiased transition-colors duration-300;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+}
+
+.font-poppins {
+    font-family: var(--font-poppins);
+}
+
+.font-inter {
+    font-family: var(--font-sans);
+}
+
+.font-outfit {
+    font-family: var(--font-display);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #7dd3fc, #60a5fa);
+    box-shadow: 0 0 10px rgba(125, 211, 252, 0.5);
+}
+
+/* Glassmorphism Utilities */
+.glass {
+    @apply bg-white/70 backdrop-blur-md border border-black/10;
+}
+
+.glass-dark {
+    @apply bg-gray-900/70 backdrop-blur-md border border-black/5;
+}
+
+/* Animations */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(125, 211, 252, 0.2); }
+    50% { box-shadow: 0 0 40px rgba(125, 211, 252, 0.5); }
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 3s infinite;
+}
+
+@keyframes shine {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+
+.animate-shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.animate-shine::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+    animation: shine 3s infinite;
+}
+
+/* Scroll Reveal Classes */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal-left.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* Portfolio Project Detail Prose Overrides */
+.prose h3 {
+    @apply text-xl font-bold text-[#1b1b1b] mt-8 mb-4 flex items-center gap-2;
+}
+
+.prose ul {
+    @apply list-disc list-inside space-y-2 text-gray-600;
+}
+
+.prose p {
+    @apply text-gray-700 leading-relaxed;
+}
+
+
+
+/* Malakabooks Theme Classes */
+.highlight-yellow { transition: background-color 0.2s, color 0.2s; cursor: pointer; }
+.highlight-yellow:hover { background-color: #fde047; color: #000 !important; }
+.malaka-hover { position: relative; display: inline-block; color: inherit; text-decoration: none; transition: color 0.3s ease; }
+.malaka-hover::after { content: ''; position: absolute; width: 100%; height: 2px; bottom: 0; left: 0; background-color: #e11a21; visibility: hidden; transform: scaleX(0); transition: all 0.3s ease-in-out; transform-origin: bottom left; }
+.malaka-hover:hover { color: #e11a21; }
+.malaka-hover:hover::after { visibility: visible; transform: scaleX(1); }

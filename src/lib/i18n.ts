@@ -1,0 +1,75 @@
+import { lang } from './stores/ui';
+import { derived } from 'svelte/store';
+
+const translations: Record<string, Record<string, string>> = {
+    en: {
+        'nav.home': 'Home',
+        'nav.about': 'About',
+        'nav.skills': 'Skills',
+        'nav.experience': 'Experience',
+        'nav.projects': 'Projects',
+        'nav.certificates': 'Certificates',
+        'nav.contact': 'Contact',
+        'nav.talk': "Let's Talk",
+        'hero.available': 'Available for freelance',
+        'hero.build': 'I build',
+        'hero.view_portfolio': 'View Portfolio',
+        'hero.contact_me': 'Contact Me',
+        'hero.tech_stack': 'Tech Stack',
+        'project.featured': 'Featured Projects',
+        'project.all': 'All Exploration',
+        'project.search_placeholder': 'Search projects by title or description...',
+        'project.quick_view': 'Quick View',
+        'project.full_case': 'Full Case Study',
+        'project.live_demo': 'Live Demo',
+        'project.about': 'About Project',
+        'project.stack': 'Stack',
+        'footer.connect': 'Connect',
+        'about.discover': 'Discover',
+        'about.title_prefix': 'About ',
+        'about.title_suffix': 'Me',
+        'about.who_am_i': 'Who Am I?',
+        'about.projects_completed': 'Projects Completed',
+        'about.years_experience': 'Years Experience',
+        'about.tech_stack_count': 'Tech Stack',
+        'about.satisfaction': 'Satisfaction',
+        'about.philosophy': 'Crafting digital experiences where design meets functionality.'
+    },
+    id: {
+        'nav.home': 'Beranda',
+        'nav.about': 'Tentang Saya',
+        'nav.skills': 'Keahlian',
+        'nav.experience': 'Pengalaman',
+        'nav.projects': 'Proyek',
+        'nav.certificates': 'Sertifikat',
+        'nav.contact': 'Kontak',
+        'nav.talk': 'Mulai Obrolan',
+        'hero.available': 'Tersedia untuk Pekerjaan',
+        'hero.build': 'Saya membangun',
+        'hero.view_portfolio': 'Lihat Portofolio',
+        'hero.contact_me': 'Hubungi Saya',
+        'hero.tech_stack': 'Teknologi Utama',
+        'project.featured': 'Proyek Unggulan',
+        'project.all': 'Semua Proyek',
+        'project.search_placeholder': 'Cari proyek...',
+        'project.quick_view': 'Lihat Cepat',
+        'project.full_case': 'Lihat Detail',
+        'project.live_demo': 'Demo Langsung',
+        'project.about': 'Tentang Proyek',
+        'project.stack': 'Teknologi',
+        'footer.connect': 'Hubungi Cepat',
+        'about.discover': 'Kenali Saya',
+        'about.title_prefix': 'Tentang ',
+        'about.title_suffix': 'Saya',
+        'about.who_am_i': 'Siapa Saya?',
+        'about.projects_completed': 'Proyek Selesai',
+        'about.years_experience': 'Tahun Pengalaman',
+        'about.tech_stack_count': 'Teknologi Utama',
+        'about.satisfaction': 'Kepuasan Klien',
+        'about.philosophy': 'Menciptakan pengalaman digital di mana desain bertemu dengan fungsionalitas.'
+    }
+};
+
+export const t = derived(lang, ($lang) => {
+    return (key: string) => translations[$lang][key] || key;
+});
